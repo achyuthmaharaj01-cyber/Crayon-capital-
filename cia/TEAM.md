@@ -8,7 +8,7 @@ The voiceover is fixed: `voice/narration.wav` (the client's file). Do not change
 - `../.claude/skills/crayon-style-video/SKILL.md`: rules the client has asked for. Do not regress them.
 - `voice/words_by_line.txt`: every sentence (S001–S166) with each spoken word and its start time. `voice/lines.txt`: one line per sentence.
 - `script.pdf` / `script_raw.txt`: the script.
-- `STORYBOARD.md` (Director) → `CAST.md` + `web/cast.js` + `web/sets_cia.js` (Visual Director) → `web/acts/actN.js` (scene build, then Cameraman) → `critique/actN.md` (Critic).
+- The team is two agents plus the producer: **Director** → `STORYBOARD.md`; the **producer** builds cast, sets, scenes and camera (`web/cast.js`, `web/sets_cia.js`, `web/acts/actN.js`); **Critic** → `critique/actN.md`, auditing every scene and sending fixes back.
 
 ## Client rules (non-negotiable)
 1. **No hard cuts.** Every shot change is `push` (through a window/door/frame), `match` (shape to shape), `whip` (same direction), or `dissolve` (time skips). The final shot uses `irisEnd`. No split screens, no inset panels, no collages.
@@ -39,11 +39,10 @@ The voiceover is fixed: `voice/narration.wav` (the client's file). Do not change
 | 4 | S099–S128 | 7:52–10:00 | The salvage yard; the 30-minute wait; the roof planks; street lamps scare; inside the nose; photographs; test roll; base cap; the seal problem; couplings |
 | 5 | S129–S166 | 10:00–12:43 | Reassembly by feel; the 4 a.m. blackout; the return; the checker "showed no surprise"; Washington analysis; secrecy until 1995; Silveti's fate; the submarine teaser; iris out |
 
-## File ownership (avoid edit collisions)
-- `web/rig.js`: Visual Director only, **additive** changes (new hats, outfits, props on people). Never change existing behaviour.
-- `web/cast.js`, `web/sets_cia.js`, `CAST.md`: Visual Director.
-- `web/acts/actN.js`: that act's scene builder and cameraman. Act-specific helpers go inside the act file, prefixed `aN_`.
-- `web/film.js`, `web/core.js`, `web/props.js`, `index.html`, `render.js`, mix: the producer only. Put requests in your report.
+## File ownership
+- `STORYBOARD.md`: Director only.
+- `critique/*.md`: Critic only. The Critic reads and renders previews, but never edits code.
+- Everything under `web/` and the build scripts: the producer.
 
 ## The bar
 Peak quality, rewatchable: the dense, deadpan, prop-and-label humour of the references, recurring visual motifs (the crate stencil, the clock through the night, the deadpan Soviet checker, the canvas tarp), clear geography, and every beat landing on its word.
