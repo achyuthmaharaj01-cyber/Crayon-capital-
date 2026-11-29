@@ -17,9 +17,9 @@ function setOps(c, T, o = {}) { const t = T.t;
   ln(c, 160, -BLEED, 160, 120, 3); c.beginPath(); c.moveTo(100, 120); c.lineTo(220, 120); c.lineTo(190, 70); c.lineTo(130, 70); c.closePath(); ink(c, '#3f7a4a', 3.4); glow(c, 160, 150, 360, '#ffe6a0', .4); pool(c, 600, 800, 900, 100, '#ffe6a0', .18);
   if (o.board) o.board(c, T); if (o.cast) o.cast(c, T); shadeRect(c, -BLEED, -BLEED, W + 2 * BLEED, H + 2 * BLEED, .1); }
 const OPS_WIN = { x: 1620, y: 200, w: 260, h: 320 };
-function setRailYard(c, T, o = {}) { const t = T.t, v = o.v || 'dusk_waiting', night = v === 'night_empty';
-  if (night) { sky(c, '#0f1530', '#22305a', '#34305a', 700); stars(c, 50, 12, 380, t); } else sky(c, '#2a2a52', '#8e5f7a', '#e7a57a', 700);
-  glow(c, 1860, 690, 260, '#f2c96e', .35); // the exhibition grounds, far away
+function setRailYard(c, T, o = {}) { const t = T.t, v = o.v || 'dusk_waiting', night = v === 'night_empty', morn = v === 'morning';
+  if (night) { sky(c, '#0f1530', '#22305a', '#34305a', 700); stars(c, 50, 12, 380, t); } else if (morn) sky(c, '#8d95a0', '#b4b8bc', '#d5d2c8', 700); else sky(c, '#2a2a52', '#8e5f7a', '#e7a57a', 700);
+  if (!morn) glow(c, 1860, 690, 260, '#f2c96e', .35); // the exhibition grounds, far away
   for (let i = 0; i < 4; i++) { const x = 1180 + i * 190; rect(c, x, 600, 170, 150, ['#7a3a34', '#5a4a3a', '#4a5a4a', '#6a4a3a'][i], LW, 3); for (let k = 1; k < 6; k++) ln(c, x + k * 28, 600, x + k * 28, 750, 2, 'rgba(0,0,0,.3)'); }
   fillRectB(c, 750, H, night ? '#2e2c36' : '#4a4856'); ln(c, -BLEED, 750, W + BLEED, 750, LW); for (let x = -BLEED; x < W + BLEED; x += 160) rect(c, x, 900, 90, 8, '#d9d3c0', 0);
   rect(c, 480, 470, 540, 290, '#6b4a2e', LW, 6); poly(c, [[460, 470], [1040, 470], [1000, 420], [500, 420]], '#4a3426', LW); rect(c, 520, 520, 460, 230, night ? '#1a1814' : '#2a2018', 3, 4);

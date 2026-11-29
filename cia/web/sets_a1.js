@@ -72,7 +72,7 @@ function setTurnoff(c, T, o = {}) { // fork in the road, FERROCARRIL sign under 
 const SIGN_TURN = { x: 1030, y: 460, w: 260, h: 90 };
 function setTruckCab(c, T, o = {}) { // inside the cab, side view: door window anchor CAB_WIN, visor slip, wheel
   const t = T.t, v = o.v || 'dusk';
-  const g = c.createLinearGradient(0, -BLEED, 0, H + BLEED); g.addColorStop(0, v === 'night' ? '#141a30' : '#3a3258'); g.addColorStop(1, v === 'night' ? '#22305a' : '#c98a78'); c.fillStyle = g; c.fillRect(-BLEED, -BLEED, W + 2 * BLEED, H + 2 * BLEED);
+  const g = c.createLinearGradient(0, -BLEED, 0, H + BLEED); g.addColorStop(0, v === 'night' ? '#141a30' : v === 'dawn' ? '#5a6a88' : '#3a3258'); g.addColorStop(1, v === 'night' ? '#22305a' : v === 'dawn' ? '#d9c9b4' : '#c98a78'); c.fillStyle = g; c.fillRect(-BLEED, -BLEED, W + 2 * BLEED, H + 2 * BLEED);
   // passing city through the windscreen (right)
   for (let i = 0; i < 8; i++) { const x = ((i * 260 - t * 220) % 2400 + 2400) % 2400 - 300; rect(c, x, 200 + (i % 3) * 30, 180, 600, ['#3a3654', '#4a4468', '#34304e'][i % 3], 3); c.fillStyle = '#f2c96e'; c.fillRect(x + 30, 260 + (i % 3) * 30, 20, 26); c.fillRect(x + 110, 330, 20, 26); }
   const sweep = ((t * .5) % 1); glow(c, lerp(2200, -400, sweep), 400, 500, '#ffd98a', .25);

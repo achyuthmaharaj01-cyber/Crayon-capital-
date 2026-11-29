@@ -1,8 +1,8 @@
 // ---------- Act 4 sets: salvage_yard, roof_close, lunik_inside, darkroom, workbench ----------
 const SODIUM = '#ffb347';
 function setSalvage(c, T, o = {}) { const t = T.t, v = o.v || 'night', lamps = o.lamps ?? (v === 'lamps_on' || v === 'tarp' ? 1 : 0), dusk = v === 'dusk_gate';
-  if (dusk) sky(c, '#3a3258', '#c98a78', '#f0c89a', 700); else sky(c, '#0f1530', '#22305a', '#3c3a62', 700);
-  if (!dusk) stars(c, 70, 21, 380, t); moonDisc(c, 1650, 180, 70); // MOON_YARD
+  const pre = v === 'predawn'; if (dusk) sky(c, '#3a3258', '#c98a78', '#f0c89a', 700); else if (pre) sky(c, '#2a3a5a', '#5a6a8a', '#b9a8a0', 700); else sky(c, '#0f1530', '#22305a', '#3c3a62', 700);
+  if (!dusk && !pre) stars(c, 70, 21, 380, t); moonDisc(c, 1650, 180, 70); // MOON_YARD
   [200, 800, 1500].forEach(x => { ln(c, x, 780, x, 90, 9); ln(c, x, 100, x + 60, 86, 6); circ(c, x + 66, 94, 20, lamps ? '#ffd98a' : '#8a8d96', 3.4); if (lamps) { glow(c, x + 66, 94, 520 * lamps, SODIUM, .5); cone(c, x + 66, 100, 40, 700, 700, SODIUM, .12 * lamps); } });
   // 10-foot solid plank fence with a knothole and a double gate
   rect(c, -BLEED, 360, W + 2 * BLEED, 420, '#7a5a3a', LW); for (let x = -BLEED; x < W + BLEED; x += 70) ln(c, x, 360, x, 780, 3, '#4a3426'); c.save(); c.globalAlpha = .25; for (let x = -BLEED; x < W + BLEED; x += 70) for (let y = 380; y < 780; y += 90) curve(c, x + 10, y, x + 20, y + 40, x + 14, y + 80, 1.6, '#2a1c12'); c.restore();
