@@ -15,7 +15,7 @@ function setRail(c, T, o = {}) { const t = T.t, v = o.v || 'moscow_platform';
 function setExhibitHall(c, T, o = {}) { const t = T.t, dark = o.dark ?? 0, v = o.v || 'day_crowd';
   vgrad(c, -BLEED, -BLEED, W + 2 * BLEED, 780 + BLEED, '#d9c9a0', '#e8dcc0'); wainscot(c, 780, 860, '#8a6a4a'); planks(c, 860, '#7a5a3a', 14);
   for (let i = 0; i < 5; i++) { rect(c, 140 + i * 380, 40, 260, 120, dark > .5 ? '#1a2038' : '#cfe4f2', LW, 4); ln(c, 270 + i * 380, 40, 270 + i * 380, 160, 3); }
-  for (const x of [330, 1010, 1550]) { c.beginPath(); c.moveTo(x - 50, 170); c.lineTo(x + 50, 170); c.lineTo(x + 36, 520); c.quadraticCurveTo(x, 560, x - 36, 520); c.closePath(); ink(c, '#a8433a', LW); sign(c, 'CCCP', x, 300, 30, '#f4e2c0', { rot: Math.PI / 2 }); }
+  for (const x of [330, 1010, 1550]) { c.save(); c.translate(0, -(o.bannerK || 0) * 420); c.beginPath(); c.moveTo(x - 50, 170); c.lineTo(x + 50, 170); c.lineTo(x + 36, 520); c.quadraticCurveTo(x, 560, x - 36, 520); c.closePath(); ink(c, '#a8433a', LW); sign(c, 'CCCP', x, 300, 30, '#f4e2c0', { rot: Math.PI / 2 }); c.restore(); }
   // heavy machinery: gear press (anchor PRESS)
   rect(c, 120, 520, 360, 340, '#5a6a7a', LW, 6); rect(c, 200, 380, 200, 160, '#3f4a58', LW, 4); for (let k = 0; k < 3; k++) circ(c, 220 + k * 70, 620, 50, '#7d8a9a', LW); const th = Math.max(0, Math.sin((t - (o.pressT ?? -9)) * 12)) * Math.exp(-(t - (o.pressT ?? -9)) * 4) * (t > (o.pressT ?? 1e9) ? 1 : 0); rect(c, 240, 430 + th * 40, 120, 80, '#8a95a4', LW, 4); sign(c, 'HEAVY MACHINERY', 300, 900, 22, INK, { maxW: 300 });
   // power station model (anchor POWER)
