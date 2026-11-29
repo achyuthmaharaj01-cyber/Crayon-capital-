@@ -47,3 +47,76 @@ What passes: the egg body, floating head, single-line limbs and one ink weight a
 
 ## Verdict
 **FAIL**: 25 FAILs. The blockers that most affect the film: the checker smiling (#4) and his pencil and props (#5–#7); the modern baseball cap and earmuffs on the driver (#1–#2); Silveti's double mouth and helmet hair (#9–#10); and the five principals sharing one silhouette (#8, #12). Fix and re-render `cast_p0..2` plus a close-up sheet (s≈2.6) and the black-silhouette strip for re-audit.
+
+---
+
+# Re-audit 1
+
+What I checked: my own full set, run again against the updated files (in `scratchpad/crit/r1/`: close-ups of all presets at s=2.6, expression sheets for checker, Finer, Silveti, Kolo, Scott and driver, grins at 5.5x, black silhouettes, and holds using the **presets' own** poses plus the new flashbar, thermos and sliderule).
+
+**Fixed and passing (19 of 25):**
+- #1 flat cap: front-on, period-correct; tweed on Finer.
+- #3 cheek lines.
+- #4 checker flat mouth and level brows. The gag works.
+- #5 pencil is now behind the hat, short, at ear height.
+- #6 clipboard and camera poses: props sit on the hands, no splayed arms.
+- #7 scarf no longer reads as a tie.
+- #8 Scott: fringe breaks the outline, shoulders are broader, mouth is down-turned.
+- #9 Silveti's wedge mustache with philtrum gap: no more double mouth.
+- #11 the flat temple cuts on `side`, `grey` and `slick` are gone.
+- #12 Zamb: the curls break the head line. This is now the most readable silhouette in the cast.
+- #13 the reflector is a round dish, clear of the head in the preset pose.
+- #14 Kolo: small eyes, down-curve mouth.
+- #15 brows clear the frames: Finer's worried and neutral now read apart.
+- #16 Finer B: work shirt, tweed cap, crew cut at the temples.
+- #17 analystB: wire frames and slide rule. The bow tie is not done, see R4.
+- #18 analystA: pipe is in the preset.
+- #19 visor.
+- #20 spec3 tuft and height.
+- #21 spec4: handlebar mustache and crew cut, clearly not the hotel driver.
+- #23 keys.
+- #24 backComb: swept strokes, no knit-cap look.
+
+The teeth rule still passes at 5.5x on driver, Silveti, spec4 and Finer: exactly 4 lines, gap-centred, clipped, lip re-inked, and the mustache offset is correct. The homburg, the officer's coat and the toned analyst shirts are good improvements.
+
+## FAIL (remaining)
+
+| # | Character | What is wrong | Exact fix |
+|---|---|---|---|
+| R1 (was #10) | silveti | At 3x (`r1/g1.png`) the head's ink outline runs straight across the base of the new hair wave, so the wave reads as a **separate black sliver/feather lying on top of the head**, not part of the hair. The "part" is a bright orange skin stroke on the *opposite* side (top-left) from the wave, so it reads as a scratch rather than a parting. | Draw the wave fill *after* the head outline and without ink along its base, so its base (≥0.6r wide) covers the head line and merges with the hair mass. Ink only its upper edge. Move the parting to the wave's left foot (start about (0.0r, −0.6r), curve up to (0.1r, −1.0r)), 0.04r wide, in `shade(skin,−.1)`, so the wave visibly rises from the part. |
+| R2 (was #12) | dean | Silhouette is still a plain circle on a plain egg (`r1/s1.png`), indistinguishable from Kolo. The new collar points and belt end are drawn inside the body outline, so they never change the shape. | Collar flaps must stick **outside** the outline: two points rising 0.14r above the body top at x ±0.5r, visible in the gap between head and shoulders. The belt's loose end must hang 0.18r past the right body edge, angled 0.3 rad down. Re-check in the black silhouette strip. |
+| R3 (was #22) | guard | The rifle runs down the front of the body from under the chin to the hip. Its muzzle is hidden behind the head, so it reads as a **dark stick or strap**, and the silhouette shows no rifle at all (`r1/s2.png`). | Sling it over the right shoulder and **behind** the body (draw before the body fill): barrel from (1.05r, −bh−0.5r) down to (0.5r, −bh·0.25). The muzzle and a small front-sight tick are visible to the right of the head, 0.3r above the shoulder line. Stock wedge `#5a3d26` peeks out below the right body edge. The existing diagonal stays as the sling. |
+| R4 (was #17) | analystB | The bow tie is painted at y −bh·0.95, which is under the floating head. Only two black ticks show at the chin edge (`r1/c5.png`). | Centre it at y −bh·0.84 (below the head overlap), 0.36r wide total, knot 0.08r, `#7c2f33`, ink 2.4. |
+| R5 (was #25) | spec3 (`HOLD.flashbar`) | Spec: flash-bar camera "held up". No `HOLD_POSE.flashbar` was shipped, so with the default arm the camera hangs at hip height and the bar points at his elbow (`r1/h2.png`). | Ship `HOLD_POSE.flashbar = {r:[2.5, .15]}` (or equivalent) so the right hand ends level with the head centre, 1.15r out from it. The camera's centre is on the hand point, with the bar rising above head height. Put it in a `spec3Flash` preset. |
+| R6 (was #2) | driver, finer (`HAIR.sides`) | At 3x the side hair bands end in a **flat horizontal cut** at about y +0.05r (driver: both sides, `r1/g1.png`), the same square-notch problem fixed elsewhere. | End each band in a sideburn point: run down the head edge to (±0.98r, 0.06r), then back up the inside to (±0.86r, −0.2r). No horizontal segment. |
+
+## Would make it better (not blocking)
+- driver: sleepy lids plus level brows plus the closed smile read **shifty or smug** at close-up (`r1/c1.png`), and the spec says "never suspicious". Lower the lids to cover about 60% of the eye, tilt the brows to −0.08 (slightly raised inner ends), and use a slack, slightly open mouth (an ellipse 0.08r × 0.03r) so he reads drowsy.
+- zamb: the dish is only clear of the head in the preset pose. If a shot overrides `arms`, it lands on his face (`r1/c2.png`, default arms). Compute the dish position from the head (always at x ≥ −1.3r from the head centre) rather than from the camera.
+- analystC: the translucent brim now dims the brows, and his acting is `think` (one raised brow). Brows could be drawn after the visor at 70% alpha.
+- spec2 and Scott are now clearly apart (open shirt vs navy suit). No action needed.
+
+## Verdict (Re-audit 1)
+**FAIL**: 6 FAILs remain (R1–R6). All are small, local fixes. After them, re-render the close-up sheet, the silhouette strip and a flashbar hold, and I will re-check only those six.
+
+---
+
+# Re-audit 2
+
+What I re-rendered (in `scratchpad/crit/r2/`): Silveti, Dean, guard, analystB and spec3 in their preset poses (`a.png`); grins at 5.5x for driver and Silveti (`g.png`); and the silhouette strip for Dean, Kolo, guard, Silveti, Scott, driver and Finer (`s.png`).
+
+| # | Result |
+|---|---|
+| R1 Silveti wave | **Pass.** The wave now merges into the hair mass with no ink across its base, and the parting rises from its left foot. In silhouette it reads as a slick quiff. |
+| R2 Dean collar/belt | **Pass.** The collar points notch the neckline and the belt end breaks the right edge, so the silhouette now differs from Kolo's. It is still the quietest silhouette of the principals (see note). |
+| R3 guard rifle | **Pass.** The rifle sits behind the right shoulder, the muzzle clears the shoulder beside the head, and the stock shows below the hip. It reads clearly as a rifle in silhouette. |
+| R4 analystB bow tie | **Pass.** The bow tie is fully visible below the head, in red `#7c2f33`. |
+| R5 spec3 flash bar | **Pass.** It is raised to head height on the right arm. |
+| R6 sideburn points | **Pass.** At 3x the bands now taper to points, with no flat cuts. The driver's sleepy lids are gone, so he reads easy-going, not shifty. |
+
+Teeth are re-checked at 5.5x and still pass.
+
+Would make it better: Dean's collar points could rise another 0.06r and Silveti's quiff could be 0.04r thicker, so both still read at thumbnail size in wide crowd shots.
+
+## Verdict (Re-audit 2)
+**PASS**: 0 FAILs. The cast is approved for use in the acts. Every act audit will check that each character keeps this look in every appearance (rubric #8).
