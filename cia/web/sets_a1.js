@@ -26,7 +26,7 @@ function setStreetMx(c, T, o = {}) {
   if (night) stars(c, 60, 2, 420, t);
   torre(c, 1480, 640, .9, v === 'traffic_dusk' ? '#4a4468' : v === 'embassy_day' ? '#9a9fb0' : '#2a2844');
   const xs = [-300, -20, 330, 640, 960, 1290, 1620, 1940];
-  xs.forEach((x, i) => facade(c, x, 760, [300, 330, 290, 300, 310, 300, 300, 300][i], 430 + (i % 3) * 50, MX_FACADES[i % MX_FACADES.length], { seed: i + 3, night: night || v === 'traffic_dusk', litP: v === 'blackout' ? 0 : .5, sign: ['', 'FARMACIA', '', 'CAFÉ', '', 'ZAPATERÍA', '', ''][i], cols: 3 }));
+  xs.forEach((x, i) => facade(c, x, 760, [300, 330, 290, 300, 310, 300, 300, 300][i], 430 + (i % 3) * 50, MX_FACADES[i % MX_FACADES.length], { seed: i + 3, night: night || v === 'traffic_dusk', litP: v === 'blackout' ? 0 : (o.litP ?? .5), sign: ['', 'FARMACIA', '', 'CAFÉ', '', 'ZAPATERÍA', '', ''][i], cols: 3 }));
   neon(c, 1120, 400, 'HOTEL', t, v !== 'blackout');
   powerLines(c, 260, t);
   fillRectB(c, 760, 800, '#8a8378'); ln(c, -BLEED, 760, W + BLEED, 760, 3);
