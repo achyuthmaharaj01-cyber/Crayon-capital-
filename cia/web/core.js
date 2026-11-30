@@ -72,7 +72,12 @@ function finish(c, seed = 0) {
 }
 
 // ---- type
+// world-space text never leaves the camera view (window.CAM is set while a shot draws its world): clamp it inside with a margin
+function clampTextToView(c, text, x, y, size, align) { const v = window.CAM; if (!v) return [x, y]; const z = v.z, hw = 960 / z, hh = 540 / z; c.save(); c.font = `700 ${size}px Caveat`; const w = c.measureText(text).width; c.restore();
+  const m = 70 / z, l = align === 'left' ? 0 : align === 'right' ? w : w / 2, r = w - l, top = 190 / z, bot = 150 / z;
+  return [clamp(x, v.x - hw + m + l, Math.max(v.x - hw + m + l, v.x + hw - m - r)), clamp(y, v.y - hh + top + size * .5, Math.max(v.y - hh + top + size * .5, v.y + hh - bot - size * .5))]; }
 function hand(c, text, x, y, size, col = '#fff', o = {}) {
+  if (window.CAM && !o.rot) [x, y] = clampTextToView(c, text, x, y, size, o.align || 'center');
   c.save(); c.font = `700 ${size}px Caveat`; c.textAlign = o.align || 'center'; c.textBaseline = 'middle';
   if (o.rot) { c.translate(x, y); c.rotate(o.rot); x = 0; y = 0; }
   if (o.shadow !== false) { c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = size * .22; c.shadowOffsetY = size * .05; }

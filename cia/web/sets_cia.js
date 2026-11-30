@@ -6,7 +6,7 @@ function crate(c, x, y, s = 1, state = 'closed', o = {}) {
   c.save(); c.translate(x, y); c.scale(s, s); const w = CRATE_W, h = CRATE_H, t = o.t || 0;
   const xray = state === 'xray';
   if (xray) { c.setLineDash([10, 9]); c.globalAlpha = .9; c.beginPath(); c.rect(0, -h, w, h); c.fillStyle = 'rgba(201,166,107,.12)'; c.fill(); c.lineWidth = 3.2; c.strokeStyle = '#e8d9b8'; c.stroke(); for (let k = 1; k < 5; k++) { c.beginPath(); c.moveTo(0, -h + k * h / 5); c.lineTo(w, -h + k * h / 5); c.stroke(); } c.setLineDash([]); c.globalAlpha = 1;
-    if (o.inside !== false) lunik(c, w / 2, -h / 2, .62, { rot: -Math.PI / 2, glow: o.glow ?? 0, cccpGlow: o.cccpGlow ?? 0 }); c.restore(); return; }
+    if (o.inside !== false) { c.save(); c.translate(w / 2, -h / 2); c.scale(1, .6); lunik(c, 0, 0, 1.95, { rot: -Math.PI / 2, glow: o.glow ?? 0, cccpGlow: o.cccpGlow ?? 0 }); c.restore(); } c.restore(); return; }
   if (state !== 'tarped') {
     rect(c, 0, -h, w, h, PINE, LW);
     for (let k = 1; k < 5; k++) ln(c, 0, -h + k * h / 5, w, -h + k * h / 5, 2.2, shade(PINE, -.35));
@@ -14,7 +14,7 @@ function crate(c, x, y, s = 1, state = 'closed', o = {}) {
     for (const bx of [0, w / 2 - 12, w - 24]) rect(c, bx, -h, 24, h, shade(PINE, -.08), 3);
     for (const [bx, by] of [[0, -h], [w - 34, -h], [0, -34], [w - 34, -34]]) rect(c, bx, by, 34, 34, '#4a4a50', 3, 2);
     if (o.slit) { rect(c, o.slit.x, o.slit.y, o.slit.w, o.slit.h, '#1a1410', 2.4); }
-    sign(c, 'MODELS OF ASTRONOMIC APPARATUS', w * .28 + 12, -h * .52, 34, '#1d1a1a', { maxW: w * .44 });
+    sign(c, 'MODELS OF ASTRONOMIC APPARATUS', 200, -h * .52, 34, '#1d1a1a', { maxW: 296 });
     sign(c, 'CCCP', w * .76, -h * .62, 36, '#1d1a1a'); sign(c, 'No. 1', w * .76, -h * .3, 26, '#1d1a1a');
     if (state === 'roof_open' || state === 'roof_open_tarp') { rect(c, w * .2, -h - 6, w * .5, 10, '#1a1410', 0); for (let i = 0; i < 3; i++) rect(c, w * .78 + i * 6, -h - 14 - i * 12, w * .2, 12, PINE, 2.6, 2); }
     if (state === 'roof_open_tarp') { ln(c, w * .2, -h, w * .2, -h - 120, 4); ln(c, w * .7, -h, w * .7, -h - 120, 4); c.beginPath(); c.moveTo(w * .14, -h - 4); c.quadraticCurveTo(w * .2, -h - 136, w * .45, -h - 118); c.quadraticCurveTo(w * .7, -h - 136, w * .76, -h - 4); c.closePath(); ink(c, '#6b6a3e', LW); glow(c, w * .45, -h - 40, 200, '#fff4d0', .25 + (o.flash || 0) * .6); }
@@ -106,7 +106,7 @@ function dotted(c, fn, a = .6) { c.save(); c.setLineDash([11, 9]); c.globalAlpha
 function pinDotted(c, x, y, r = 34, a = 1, t = 0) { if (a <= 0) return; c.save(); c.globalAlpha = a; c.setLineDash([8, 7]); const pr = r * (1 + Math.sin(t * 3) * .05); circ(c, x, y, pr, 'rgba(255,240,220,.18)', 4); c.setLineDash([]); hand(c, '?', x, y + 2, r * 1.3, '#f3e6c4', { stroke: 5, strokeCol: 'rgba(22,16,22,.8)' }); c.restore(); }
 function flashPop(c, x, y, k, r = 220) { if (k <= 0 || k >= 1) return; const a = Math.sin(k * Math.PI); glow(c, x, y, r * (.6 + k), '#ffffff', .9 * a); c.save(); c.globalAlpha = a; for (let i = 0; i < 10; i++) { const an = i * TAU / 10; ln(c, x + Math.cos(an) * r * .3 * (1 + k), y + Math.sin(an) * r * .3 * (1 + k), x + Math.cos(an) * r * .55 * (1 + k), y + Math.sin(an) * r * .55 * (1 + k), 5, '#fffbe8'); } c.restore(); }
 function stampMark(c, x, y, text, k, col = '#a8433a', rot = -.12, size = 64) { if (k <= 0) return; const sc = 1 + (1 - easeOut(k)) * .8; c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc); c.globalAlpha = clamp(k * 3) * .92; c.font = `700 ${size}px Kalam`; const w = c.measureText(text).width + 40; c.lineWidth = 6; c.strokeStyle = col; c.strokeRect(-w / 2, -size * .62, w, size * 1.24); sign(c, text, 0, 2, size, col); c.restore(); }
-function callout(c, text, tx, ty, lx, ly, a, bow = 30, size = 58) { if (a <= 0) return; c.save(); c.globalAlpha = clamp(a * 1.6); hand(c, text, lx, ly, size, '#fbf8ef', { stroke: 6, strokeCol: 'rgba(22,16,22,.8)' }); arrow(c, lx, ly + size * .6, tx, ty, bow, clamp(a * 1.3)); c.restore(); }
+function callout(c, text, tx, ty, lx, ly, a, bow = 30, size = 58) { if (a <= 0) return; const z = window.CAM ? window.CAM.z : 1; size = size * clamp(1 / (z * .9), .35, 1); [lx, ly] = clampTextToView(c, text, lx, ly, size, 'center'); c.save(); c.globalAlpha = clamp(a * 1.6); hand(c, text, lx, ly, size, '#fbf8ef', { stroke: Math.max(4, size * .1), strokeCol: 'rgba(22,16,22,.8)' }); arrow(c, lx, ly + size * .6, tx, ty, bow, clamp(a * 1.3)); c.restore(); }
 function placeCard(c, text, a, o = {}) { if (a <= 0) return; c.save(); c.globalAlpha = a; if (o.dotted) { c.font = '700 84px Caveat'; c.setLineDash([6, 6]); c.lineWidth = 3; c.strokeStyle = '#fbf8ef'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 14; c.strokeText(text, 80, 92); c.setLineDash([]); } else hand(c, text, 80, 92, 84, '#fbf8ef', { align: 'left', stroke: 6, strokeCol: 'rgba(22,16,22,.8)' }); if (o.sub) hand(c, o.sub, 86, 160, 44, '#e8dcc0', { align: 'left', stroke: 5, strokeCol: 'rgba(22,16,22,.8)' }); c.restore(); }
 // black text card: words appear on their spoken word (sequential match within lines `ids`)
 function cardWords(c, T, ids, text, o = {}) {

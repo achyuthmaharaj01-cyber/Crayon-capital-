@@ -39,7 +39,7 @@ function drawShot(buf, s, t, cam) {
   const c = buf.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
   c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
   cam = clampCam(cam); c.translate(W / 2, H / 2); c.scale(cam.z, cam.z); c.translate(-cam.x, -cam.y);
-  s.set(c, mkT(s, t)); c.setTransform(1, 0, 0, 1, 0, 0);
+  window.CAM = cam; s.set(c, mkT(s, t)); window.CAM = null; c.setTransform(1, 0, 0, 1, 0, 0);
   if (s.overlay) s.overlay(c, mkT(s, t), cam);
   finish(c, s.seed); return cam;
 }
