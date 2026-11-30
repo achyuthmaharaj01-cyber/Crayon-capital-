@@ -52,6 +52,6 @@ function setAirport(c, T, o = {}) { const t = T.t; sky(c, '#7fa6c8', '#b6cfdc', 
   // propeller airliner (porthole anchor row), parked left
   c.save(); c.translate(-60, 0); c.beginPath(); c.ellipse(500, 560, 480, 120, 0, 0, TAU); ink(c, '#d9dde3', LW); c.save(); c.beginPath(); c.ellipse(500, 560, 480, 120, 0, 0, TAU); c.clip(); c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(300, 600, 700, 120); rect(c, 60, 540, 880, 18, '#2f5a8a', 0); c.restore(); poly(c, [[860, 520], [980, 380], [1020, 380], [960, 540]], '#c9ccd2', LW); for (let i = 0; i < 9; i++) circ(c, 220 + i * 60, 540, 16, '#8fa3b8', 3.4); poly(c, [[500, 600], [640, 700], [560, 700], [420, 610]], '#c9ccd2', LW); circ(c, 60, 560, 36, '#8a8d96', LW); for (let k = 0; k < 3; k++) { c.save(); c.translate(60, 560); c.rotate(t * 20 + k * 2.1); ell(c, 0, 0, 6, 50, 'rgba(60,60,70,.4)', 0); c.restore(); } c.restore();
   // boarding stairs
-  for (let i = 0; i < 6; i++) rect(c, 780 + i * 50, 720 - i * 50, 50, 50 + i * 50, '#a9a39a', 3, 2); ln(c, 780, 600, 1080, 420, 5); ln(c, 780, 720, 1080, 480, 4, 'rgba(0,0,0,0)');
+  for (let i = 0; i < 6; i++) rect(c, 760 - i * 45, 720 - i * 45, 45, 45 + i * 45, '#a9a39a', 3, 2); ln(c, 790, 640, 520, 440, 5); ln(c, 500, 520, 520, 440, 5);
   if (o.cast) o.cast(c, T); }
 const PLANE_PORTS = [220, 280, 340, 400].map(x => [x - 60, 540, 32]);
