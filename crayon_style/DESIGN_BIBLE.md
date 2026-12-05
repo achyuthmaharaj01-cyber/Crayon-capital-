@@ -1,4 +1,4 @@
-# Crayon Capital — Design Bible (v6)
+# Crayon Capital — Design Bible (v7)
 
 Reverse-engineered from two reference videos:
 - **REF-A** "J.P. Morgan: The Most Powerful Man in America" (16:40, 1280x720, 30 fps)
@@ -133,3 +133,52 @@ Voice first. Music bed ~20 dB under the voice and ducked during speech. Soft who
 | v6 | **Camera and transitions restored to v3 (the first render)**: the transition library, split screens and panels were removed (`web/transitions.js` deleted, `film.js`/`shots.js` back to the v3 compositor). Kept: teeth (§4), 60 fps + shutter blur, interpolated lip sync, pot-handoff cue fix. **Dog beat**: on "a loyal dog" the camera pushes in to 2.6x on the dog, which is already in the room (no inset). The dog moved right so the close-up holds the dog alone; Pieter keeps his arm down so nothing pokes into the shot; the "bad idea" framing settles with the dog fully out of frame. Rule added to §7 | user: zoom into the dog, don't add a panel; transitions should match the first render |
 | v6 result | `out/tulip_mania_v4.mp4` 50.7 s, 1080p, 60 fps with motion blur, the same 10 shots and transitions as v3, −14 LUFS | |
 | next | Chart labels should pop when the line reaches the point, not on the word; make the "missing buyer" ghost outline stronger; add a foreground-wipe transition type; add room tone | v3 review |
+
+## 11. Documentary extension (v7, from the 12:43 "Moon Rocket" film)
+Everything above still applies. A long, factual film adds these rules.
+
+### 11.1 Documentary honesty: how hedged claims look (one system, used everywhere)
+| Script says | Picture does |
+|---|---|
+| "according to <journalist>" | a small cream **luggage tag** on a string, top-right, hand-lettered `according to <name>`; swings in on the name word |
+| "<person> later claimed / said / in his account" | whole frame in **sepia** (desaturate + warm multiply) plus a speech-bubble tag `<Name>'s account`; entered and left by **dissolve** only |
+| "<person>'s report" | manila **folder-tab** tag `<Name>'s report` |
+| "reportedly / probable / possibly / most likely" | **dotted outlines**, hand-lettered `?`, a *hollow dotted ring* instead of a solid map pin. Never a solid pin for anything unconfirmed |
+| hypotheticals, imagined scenes, a lie or cover story | figures drawn with a **dotted ink outline at 60% fill**; add `"quote marks"` to the card |
+| "disputed" | grey `DISPUTED` stamp across the claimant's pages |
+| a living journalist | never drawn; only a byline on a plain magazine and the tag |
+Never show a clock time, number or place the script does not state. Invent newspaper and company names instead of using real ones.
+
+### 11.2 Recurring motifs (plan 5–8 before storyboarding)
+One prop with several **states** (a crate: closed / tarped / roof_open / roof_open_tarp / resealed); one **silhouette** reused as the match-cut anchor (the rocket); a **clock** through the night (only at the times the script states); one **deadpan character** who never reacts (same pose and face every time; the payoff is that he still doesn't); the **moon** as a match anchor; a **paper trail** (manifests, stamps, tags); **callbacks** (a `NO COMMENT` stamp at the start and end; a library card `DUE BACK` that is later stamped `RETURNED`).
+
+### 11.3 Period cast system (details in the character bible)
+Clothes, hair, glasses, hats and held props are **registries** (`WEAR`, `HAIR`, `HAIR_OUT`, `GLASSES`, `HATS`, `HOLD`) hooked into `person()`; each named character is a preset in `CAST` that must stay identical in every shot; extras are blank-faced (`extra(i)`). Every principal needs a unique **silhouette key** (hat / hair / glasses / coat). Test by rendering all as black shapes at thumbnail size.
+
+### 11.4 Text rules
+- World-space text is **clamped inside the camera view** (`hand()` and `callout()` do this using `window.CAM`), so a label can never be cut by the frame edge. Callouts shrink with zoom (`size / (z * .9)`, min .35).
+- Subtitles live at the bottom (`subY` 968) unless a face, a key label or a clock sits there; use `subY: 112` only when the top is empty. Date/place cards top-left, same hand.
+- Fonts are Latin subsets. Cyrillic and a few accents fall back to a system font; check every accented name.
+- `glow()` and `rgba()` take 6-digit hex only (`#fff` produces NaN and breaks the frame).
+
+### 11.5 Staging rules found by audit
+1. **Edges:** every character and named prop is fully in frame or fully out at every moment, including the first and last frame of a push. Before a push on a prop, check the frame bounds `x ± 960/z`, `y ± 540/z` against nearby heads, hands and hats.
+2. **Sitting characters:** seat first, then draw a front panel (desk front, cab door) *after* the person so legs are hidden; never let a standing figure's feet land on a tabletop.
+3. **Held props** end on the hand: size the prop to the hand-to-hand span; lengthen the arm (`arms.r = [ang, bend, len]`) rather than floating the prop.
+4. **Match / push anchors:** `a` and `b` must be the same *object* at the same screen size; put nothing over a push `win`; make the window big enough to see (≥ 150 px).
+5. **Named things get a push on their word**, alone in frame. Probes, props and numbers at 30 px in a wide shot do not count.
+6. **Cab / room interiors** must read as the place (bench seat, wheel on a column, dashboard) or the shot looks like a living room.
+7. Character height: `s * z ≈ 1.45–1.8` gives 45–60% of frame height (a person at `s = 1` is ~310 px).
+8. Tarps and cloth: opaque, tween 3 shapes (bundle → unfurl → settled); never fade alpha.
+
+### 11.6 Pipeline facts worth remembering
+- A 12:43 film = 199 shots, 45,756 frames at 60 fps with 4 shutter sub-frames: ~21 min of render per 24k frames with 8 workers (≈ 20 fps), ~11 GB of JPG frames. Render in a **managed background task**; detached shell processes are killed when the turn ends. The renderer is resumable (it skips existing frames).
+- Check hard cuts at **full frame rate** (`scene > .25`); a 10 fps check mis-flags whips and flashes. Intentional flicker (day/night skylights) will show up; list it.
+- The mix (Mixkit bed 20 dB under voice, ducking, −14 LUFS, −1 dBFS ceiling) takes a few minutes and does not need the frames.
+- A 1080p60 film of this length is ~450 MB: too big to upload. Also encode a 720p60 CRF 30 copy (~65 MB).
+
+## 12. Generation log, part 2 (documentary)
+| Gen | What changed | Why |
+|---|---|---|
+| v7 | Documentary pipeline: whisper-aligned sentences (S001…), Director storyboard (199 shots, cue notation), Critic rubric with per-act audits, period wardrobe registries, hedge system, sepia and dotted-figure helpers, chalkboard helpers, text clamping inside the camera view, callout scaling, opaque tarp, cab bench and steering column, desk-front hook, `run_render.sh` keep-alive, `tile.sh`, `new_video.sh` scaffold | first long film; Critic audits of the cast (25 then 6 FAILs → pass) and Act 1 (40 FAILs, mostly edges, text and anchors) |
+| v7 result | `lunik_heist_v1.mp4` 12:42, 1080p60, −14 LUFS, 199 shots. At full frame rate only 12 frames exceed the cut threshold: 10 are the intentional skylight flicker, 3 candidate cuts remain | first cut; Acts 2–5 audits still open |
